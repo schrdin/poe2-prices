@@ -1,9 +1,10 @@
 # poe2-prices
 
-POE2HTC 日本語版用の、相場データ（`data/patches/0.5.0/prices.json`）を毎日更新するリポジトリです。
+Path of Exile 2 のクラフト計算用の相場データ（`data/patches/0.5.0/prices.json`）を、毎日更新するリポジトリです。
 
 - 毎日 1 回、GitHub Actions が [poe.ninja](https://poe.ninja/) の PoE2 経済 API（7 リクエスト）から価格を取得します。
-- 取得処理 `tools/refresh/` は [POE2HTC](https://github.com/Dboire9/POE2_HTC)（© Dboire, AGPL-3.0）のものを無改変で使っています。
+- 出典: 取得処理 `tools/refresh/` は [Dboire9/POE2_HTC](https://github.com/Dboire9/POE2_HTC)（© Dboire, AGPL-3.0）のコードに基づきます。
+  変更点は、問い合わせ時の User-Agent をこのリポジトリのものにしたことだけです。
   このリポジトリも同じ AGPL-3.0 です（`LICENSE`）。
 - 対象リーグは poe.ninja の「いまの期間限定リーグ」（リーグ一覧の先頭）です。Standard は使いません。
 - 元の運用と違い、新リーグ開始後 1 週間の保留はしません。判定結果は `status.json` に残ります。

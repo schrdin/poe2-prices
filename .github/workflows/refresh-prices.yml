@@ -1,7 +1,7 @@
 name: Refresh prices
 
 # 毎日 poe.ninja から相場を取り、data/patches/0.5.0/prices.json を更新して main に直接コミットします。
-# 取得処理(tools/refresh/prices.mjs)は元の POE2HTC のものをそのまま使っています。
+# 取得処理(tools/refresh/prices.mjs)は Dboire9/POE2_HTC（© Dboire, AGPL-3.0）のコードに基づきます。
 # 元の運用と違う点: 新リーグ開始後1週間の「人が確認するまで反映しない」保留は行いません（常に最新リーグを反映）。
 #   代わりに、その判定結果を status.json に記録します。アプリはリーグ開始から7日間「相場が不安定」と表示します。
 

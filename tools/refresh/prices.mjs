@@ -25,7 +25,8 @@ import { DEPTH, depthBlockers, depthIndex, keepPreviousIfThin, suspectsIn } from
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const API = 'https://poe.ninja/poe2/api/economy';
 // poe.ninja asks for a descriptive User-Agent identifying the app and a contact.
-const UA = 'POE2HTC/0.9.7 (crafting optimizer; +https://github.com/Dboire9/POE2_HTC)';
+// Modified from the original (Dboire9/POE2_HTC, AGPL-3.0): the User-Agent names this repository, not the original app.
+const UA = 'poe2-prices (personal daily price sheet; +https://github.com/schrdin/poe2-prices)';
 
 const arg = (name, fallback) => {
   const i = process.argv.indexOf(`--${name}`);
