@@ -73,9 +73,15 @@ jobs:
             const verdict = (log.match(/^DEPTH-VERDICT: .*$/m) || ["DEPTH-VERDICT: unknown"])[0];
             const warnings = log.split("\n").filter((l) => /WARNING/.test(l)).map((l) => l.trim()).slice(0, 20);
             const age = Math.floor((Date.now() - Date.parse(sheet.leagueSince)) / 86400000);
+            // 前のリーグの値のまま残った価格・手書きの代用価格の内訳（アプリの「相場データ」タブに出す）
+            const names = (s) => (s ? s.split(/\)\s*,\s*/).map((x) => x.trim().split(" ")[0]).filter(Boolean) : []);
+            const keptEss = log.match(/WARNING (\d+) essence key\(s\) had no live price and KEPT/);
+            const keptPr = log.match(/WARNING too thin to trust, kept the previous price: (.*)$/m);
+            const omenFb = log.match(/too thin to trust, kept the stored quote: (.*)$/m);
             fs.writeFileSync("status.json", JSON.stringify({
               ranAt: new Date().toISOString(), league: sheet.league, leagueSince: sheet.leagueSince,
-              leagueDay: age, updated: sheet.updated, verdict, runReason: process.env.REASON, warnings,
+              leagueDay: age, updated: sheet.updated, verdict, runReason: process.env.REASON,
+              keptEssences: keptEss ? Number(keptEss[1]) : 0, keptPrices: names(keptPr && keptPr[1]), fallbackOmens: names(omenFb && omenFb[1]), warnings,
             }, null, 1) + "\n");
             fs.writeFileSync("/tmp/archive.env", `AGE=${age}\nSLUG=${sheet.league.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}\n`);
           '
