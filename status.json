@@ -1,18 +1,21 @@
 {
- "ranAt": "2026-11-30T09:27:44.634Z",
+ "ranAt": "2026-11-30T10:04:14.916Z",
  "league": "Forbidden Rites",
  "leagueSince": "2026-09-05",
  "leagueDay": 86,
  "updated": "2026-11-30",
  "verdict": "DEPTH-VERDICT: clean",
  "runReason": "manual run",
- "keptEssences": 0,
+ "keptEssences": 47,
  "keptPrices": [],
  "fallbackOmens": [
+  "OmenofDextralCrystallisation",
   "OmenofSinistralNecromancy",
   "OmenoftheBlackblooded",
   "OmenoftheLiege",
   "OmenoftheSovereign"
  ],
- "warnings": []
+ "warnings": [
+  "WARNING 47 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Foci/Essence_IncreasedCastSpeed, essence:lesser:Staves/Essence_IncreasedCastSpeed, essence:lesser:Staves_chaos/Essence_IncreasedCastSpeed, essence:lesser:Staves_cold/Essence_IncreasedCastSpeed, essence:lesser:Staves_fire/Essence_IncreasedCastSpeed, …"
+ ]
 }
