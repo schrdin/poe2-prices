@@ -59,6 +59,19 @@ jobs:
           if [ -n "${LEAGUE:-}" ]; then league_arg=(--league "$LEAGUE"); fi
           node tools/refresh/prices.mjs "${league_arg[@]}" 2>&1 | tee /tmp/refresh.log
 
+      - name: Fetch the market table (every category, for the app's 相場データ tab)
+        if: steps.decide.outputs.run == 'true'
+        shell: bash
+        env:
+          LEAGUE: ${{ inputs.league }}
+          ARCHIVE_DIR: /tmp/raw
+        run: |
+          set -euo pipefail
+          league_arg=()
+          if [ -n "${LEAGUE:-}" ]; then league_arg=(--league "$LEAGUE"); fi
+          # a failure here must not stop the price sheet from being committed
+          node tools/market.mjs "${league_arg[@]}" 2>&1 | tee /tmp/market.log || echo "market table failed; kept the previous one"
+
       - name: Record status, and archive first-week data
         if: steps.decide.outputs.run == 'true'
         shell: bash
@@ -106,6 +119,7 @@ jobs:
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/patches status.json history
+          if [ -f data/market.json ]; then git add data/market.json; fi
           if git diff --cached --quiet; then
             echo "変更なし"
           else
