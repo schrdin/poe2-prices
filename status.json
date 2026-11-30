@@ -1,8 +1,10 @@
 {
- "ranAt": "2026-11-30T08:45:00.081Z",
+ "ranAt": "2026-11-30T09:21:41.384Z",
  "league": "Forbidden Rites",
  "leagueSince": "2026-09-05",
+ "leagueDay": 86,
  "updated": "2026-11-30",
  "verdict": "DEPTH-VERDICT: clean",
+ "runReason": "manual run",
  "warnings": []
 }
