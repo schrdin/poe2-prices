@@ -1,0 +1,74 @@
+name: Refresh prices
+
+# 毎日 poe.ninja から相場を取り、data/patches/0.5.0/prices.json を更新して main に直接コミットします。
+# 取得処理(tools/refresh/prices.mjs)は元の POE2HTC のものをそのまま使っています。
+# 元の運用と違う点: 新リーグ開始後1週間の「人が確認するまで反映しない」保留は行いません（常に最新リーグを反映）。
+#   代わりに、その判定結果を status.json に記録します。アプリはリーグ開始から7日間「相場が不安定」と表示します。
+
+on:
+  schedule:
+    - cron: '17 6 * * *'   # 毎日 06:17 UTC（日本時間 15:17）
+  workflow_dispatch:
+    inputs:
+      league:
+        description: 'poe.ninja のリーグ名（空欄なら、いまの期間限定リーグ）'
+        required: false
+        type: string
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh-prices
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '20'
+
+      - name: Fetch prices from poe.ninja
+        shell: bash
+        env:
+          LEAGUE: ${{ inputs.league }}
+        run: |
+          set -euo pipefail
+          league_arg=()
+          if [ -n "${LEAGUE:-}" ]; then league_arg=(--league "$LEAGUE"); fi
+          node tools/refresh/prices.mjs "${league_arg[@]}" 2>&1 | tee /tmp/refresh.log
+
+      - name: Record status
+        shell: bash
+        run: |
+          set -euo pipefail
+          node -e '
+            const fs = require("fs");
+            const log = fs.readFileSync("/tmp/refresh.log", "utf8");
+            const sheet = JSON.parse(fs.readFileSync("data/patches/0.5.0/prices.json", "utf8"));
+            const verdict = (log.match(/^DEPTH-VERDICT: .*$/m) || ["DEPTH-VERDICT: unknown"])[0];
+            const warnings = log.split("\n").filter((l) => /WARNING/.test(l)).map((l) => l.trim()).slice(0, 20);
+            fs.writeFileSync("status.json", JSON.stringify({
+              ranAt: new Date().toISOString(), league: sheet.league, leagueSince: sheet.leagueSince,
+              updated: sheet.updated, verdict, warnings,
+            }, null, 1) + "\n");
+          '
+          cat status.json
+
+      - name: Commit and push if changed
+        shell: bash
+        run: |
+          set -euo pipefail
+          git config user.name  "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/patches status.json
+          if git diff --cached --quiet; then
+            echo "変更なし"
+          else
+            git commit -m "Refresh prices from poe.ninja ($(date -u +%F))"
+            git push
+          fi

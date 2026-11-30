@@ -1,0 +1,36 @@
+自分用の価格リポジトリを作る手順（5分くらい）
+
+このフォルダの中身を、自分の GitHub に置くと、毎日自動で poe.ninja から相場を取ってくれます。
+
+1. GitHub のアカウントを作る（すでにあれば省略）
+     https://github.com/ → Sign up
+
+2. 空のリポジトリを作る
+     右上の［＋］→ New repository
+       Repository name : poe2-prices
+       Public を選ぶ（公開です。中身は価格表だけで、個人情報は入りません）
+       「Add a README file」などのチェックは全部オフのまま
+     → Create repository
+
+3. このフォルダの中身を全部アップロードする
+     作った直後の画面にある「uploading an existing file」のリンクをクリック
+     このフォルダの中身（.github フォルダ、data、tools、LICENSE、README.md、package.json など全部）を
+     ブラウザにドラッグ＆ドロップ
+       ※ フォルダごと入れずに「中身」を入れます。.github が見えないときは、エクスプローラーの
+         ［表示］→［表示］→［隠しファイル］をオンにしてください。
+     → 下の Commit changes
+
+4. 自動実行をオンにして、1回動かしてみる
+     上のタブの Actions を開く
+       「I understand my workflows, go ahead and enable them」と出たら、それを押す
+     左の Refresh prices → 右の［Run workflow］→ 緑の［Run workflow］
+     1〜2分待って、緑のチェックが付けば成功です（赤い×のときは、そのページを Claude に見せてください）。
+
+5. Claude に ユーザー名/poe2-prices を教える
+     例: "yourname/poe2-prices"
+     アプリの設定ファイルに書き込みます。
+
+あとは毎日、日本時間の午後3時すぎに自動で更新されます。放っておいて大丈夫です。
+  ・実行が失敗したときは、GitHub から登録メール宛てに通知が来ます。
+  ・リポジトリに60日間まったく動きがないと、GitHub が自動実行を止めます（毎日価格が更新されるので、通常は起きません）。
+  ・このリポジトリの取得処理は、原作 POE2HTC（© Dboire、AGPL-3.0）のものを無改変で使っています。LICENSE は消さないでください。
