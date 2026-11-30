@@ -1,13 +1,21 @@
 name: Refresh prices
 
-# 毎日 poe.ninja から相場を取り、data/patches/0.5.0/prices.json を更新して main に直接コミットします。
+# poe.ninja から相場を取り、data/patches/0.5.0/prices.json を更新して直接コミットします。
 # 取得処理(tools/refresh/prices.mjs)は Dboire9/POE2_HTC（© Dboire, AGPL-3.0）のコードに基づきます。
-# 元の運用と違う点: 新リーグ開始後1週間の「人が確認するまで反映しない」保留は行いません（常に最新リーグを反映）。
-#   代わりに、その判定結果を status.json に記録します。アプリはリーグ開始から7日間「相場が不安定」と表示します。
+#
+# 実行は6時間おきに起動しますが、実際に取りに行くのは次のときだけです（tools/decide.mjs が判定）:
+#   ・手動で実行したとき
+#   ・poe.ninja のリーグ一覧の先頭が、価格表のリーグと違うとき（新リーグの開始）
+#   ・価格表のリーグが開始から8日以内のとき（序盤の相場変動を記録するため）
+#   ・毎日の定時（06時台 UTC = 日本時間 15時台）
+# 序盤（開始から8日以内）は、poe.ninja の生データと価格表を history/<リーグ>/ に保存します。
+#   → 次のリーグの参考値の計算や、相場変動の分析に使います（history/README.md 参照）。
+# 元の運用と違い、新リーグ開始後 1 週間の「人が確認するまで反映しない」保留は行いません（常に最新リーグを反映）。
+#   その判定結果は status.json に記録します。
 
 on:
   schedule:
-    - cron: '17 6 * * *'   # 毎日 06:17 UTC（日本時間 15:17）
+    - cron: '17 */6 * * *'   # 6時間おきに起動（取りに行くかは decide が決める）
   workflow_dispatch:
     inputs:
       league:
@@ -32,18 +40,30 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Decide whether to fetch
+        id: decide
+        shell: bash
+        env:
+          EVENT: ${{ github.event_name }}
+        run: node tools/decide.mjs
+
       - name: Fetch prices from poe.ninja
+        if: steps.decide.outputs.run == 'true'
         shell: bash
         env:
           LEAGUE: ${{ inputs.league }}
+          ARCHIVE_DIR: /tmp/raw
         run: |
           set -euo pipefail
           league_arg=()
           if [ -n "${LEAGUE:-}" ]; then league_arg=(--league "$LEAGUE"); fi
           node tools/refresh/prices.mjs "${league_arg[@]}" 2>&1 | tee /tmp/refresh.log
 
-      - name: Record status
+      - name: Record status, and archive first-week data
+        if: steps.decide.outputs.run == 'true'
         shell: bash
+        env:
+          REASON: ${{ steps.decide.outputs.reason }}
         run: |
           set -euo pipefail
           node -e '
@@ -52,23 +72,37 @@ jobs:
             const sheet = JSON.parse(fs.readFileSync("data/patches/0.5.0/prices.json", "utf8"));
             const verdict = (log.match(/^DEPTH-VERDICT: .*$/m) || ["DEPTH-VERDICT: unknown"])[0];
             const warnings = log.split("\n").filter((l) => /WARNING/.test(l)).map((l) => l.trim()).slice(0, 20);
+            const age = Math.floor((Date.now() - Date.parse(sheet.leagueSince)) / 86400000);
             fs.writeFileSync("status.json", JSON.stringify({
               ranAt: new Date().toISOString(), league: sheet.league, leagueSince: sheet.leagueSince,
-              updated: sheet.updated, verdict, warnings,
+              leagueDay: age, updated: sheet.updated, verdict, runReason: process.env.REASON, warnings,
             }, null, 1) + "\n");
+            fs.writeFileSync("/tmp/archive.env", `AGE=${age}\nSLUG=${sheet.league.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}\n`);
           '
           cat status.json
+          . /tmp/archive.env
+          if [ "$AGE" -lt 8 ]; then
+            dir="history/$SLUG/$(date -u +%Y-%m-%dT%H%MZ)"
+            mkdir -p "$dir"
+            for f in /tmp/raw/*.json; do gzip -9 -c "$f" > "$dir/raw-$(basename "$f").gz"; done
+            gzip -9 -c data/patches/0.5.0/prices.json > "$dir/sheet.json.gz"
+            printf '{"league":"%s","leagueSince":"%s","leagueDay":%s}\n' "$(node -p 'require("./data/patches/0.5.0/prices.json").league')" "$(node -p 'require("./data/patches/0.5.0/prices.json").leagueSince')" "$AGE" > "$dir/meta.json"
+            echo "archived to $dir"; ls -la "$dir"
+          else
+            echo "league day $AGE: not archived"
+          fi
 
       - name: Commit and push if changed
+        if: steps.decide.outputs.run == 'true'
         shell: bash
         run: |
           set -euo pipefail
           git config user.name  "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add data/patches status.json
+          git add data/patches status.json history
           if git diff --cached --quiet; then
             echo "変更なし"
           else
-            git commit -m "Refresh prices from poe.ninja ($(date -u +%F))"
+            git commit -m "Refresh prices from poe.ninja ($(date -u +%FT%H:%MZ))"
             git push
           fi

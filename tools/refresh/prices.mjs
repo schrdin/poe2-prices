@@ -16,7 +16,7 @@
 //
 // Usage: node tools/refresh/prices.mjs [--league "Runes of Aldur"] [--patch 0.5.0] [--dry-run]
 
-import { readFileSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { omenPageUrl, priceProvenance } from './priceProvenance.mjs';
@@ -25,7 +25,8 @@ import { DEPTH, depthBlockers, depthIndex, keepPreviousIfThin, suspectsIn } from
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '../..');
 const API = 'https://poe.ninja/poe2/api/economy';
 // poe.ninja asks for a descriptive User-Agent identifying the app and a contact.
-// Modified from the original (Dboire9/POE2_HTC, AGPL-3.0): the User-Agent names this repository, not the original app.
+// Modified from the original (Dboire9/POE2_HTC, AGPL-3.0): the User-Agent names this repository, not the original app;
+// getJson can also archive raw responses (ARCHIVE_DIR).
 const UA = 'poe2-prices (personal daily price sheet; +https://github.com/schrdin/poe2-prices)';
 
 const arg = (name, fallback) => {
@@ -296,7 +297,14 @@ function priceEssences(essencesFile, lines, exalt, alloyIds = new Set(), prevPri
 async function getJson(url) {
   const res = await fetch(url, { headers: { 'User-Agent': UA, Accept: 'application/json' } });
   if (!res.ok) throw new Error(`${res.status} ${res.statusText} for ${url}`);
-  return res.json();
+  const data = await res.json();
+  // Modified from the original: with ARCHIVE_DIR set, keep every raw response (for the league-start archive).
+  if (process.env.ARCHIVE_DIR) {
+    mkdirSync(process.env.ARCHIVE_DIR, { recursive: true });
+    const name = new URL(url).searchParams.get('type') ?? 'leagues';
+    writeFileSync(join(process.env.ARCHIVE_DIR, `${name}.json`), JSON.stringify(data));
+  }
+  return data;
 }
 
 async function main() {
