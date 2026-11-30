@@ -9,3 +9,7 @@ POE2HTC 日本語版用の、相場データ（`data/patches/0.5.0/prices.json`�
 - 元の運用と違い、新リーグ開始後 1 週間の保留はしません。判定結果は `status.json` に残ります。
 
 手動で実行するとき: Actions タブ → Refresh prices → Run workflow。
+
+## 同梱している game data について
+価格の計算（エッセンス・アロイの対応づけ）のため、`data/patches/0.5.0/mods.json` と `essences.json` も置いています。
+これは日本語版アプリのゲームデータと同じものです。ゲームデータを更新したとき（パッチ・新リーグ）は、ここも同じ内容に更新します。
