@@ -1,21 +1,23 @@
 {
- "ranAt": "2026-11-30T10:04:14.916Z",
+ "ranAt": "2026-12-01T08:35:45.412Z",
  "league": "Forbidden Rites",
  "leagueSince": "2026-09-05",
- "leagueDay": 86,
- "updated": "2026-11-30",
+ "leagueDay": 87,
+ "updated": "2026-12-01",
  "verdict": "DEPTH-VERDICT: clean",
- "runReason": "manual run",
- "keptEssences": 47,
+ "runReason": "daily: last fetch 23 h ago",
+ "keptEssences": 32,
  "keptPrices": [],
  "fallbackOmens": [
   "OmenofDextralCrystallisation",
+  "OmenofSinistralAnnulment",
+  "OmenofSinistralCrystallisation",
   "OmenofSinistralNecromancy",
   "OmenoftheBlackblooded",
   "OmenoftheLiege",
   "OmenoftheSovereign"
  ],
  "warnings": [
-  "WARNING 47 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Foci/Essence_IncreasedCastSpeed, essence:lesser:Staves/Essence_IncreasedCastSpeed, essence:lesser:Staves_chaos/Essence_IncreasedCastSpeed, essence:lesser:Staves_cold/Essence_IncreasedCastSpeed, essence:lesser:Staves_fire/Essence_IncreasedCastSpeed, …"
+  "WARNING 32 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Bows/Essence_LightningDamage, essence:lesser:Crossbows/Essence_LightningDamage, essence:lesser:OneHand_Maces/Essence_LightningDamage, essence:lesser:Quarterstaves/Essence_LightningDamage, essence:lesser:Spears/Essence_LightningDamage, …"
  ]
 }
