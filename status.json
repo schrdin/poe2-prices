@@ -1,23 +1,21 @@
 {
- "ranAt": "2026-12-01T08:35:45.412Z",
+ "ranAt": "2026-12-02T08:35:41.923Z",
  "league": "Forbidden Rites",
  "leagueSince": "2026-09-05",
- "leagueDay": 87,
- "updated": "2026-12-01",
+ "leagueDay": 88,
+ "updated": "2026-12-02",
  "verdict": "DEPTH-VERDICT: clean",
- "runReason": "daily: last fetch 23 h ago",
- "keptEssences": 32,
+ "runReason": "daily: last fetch 24 h ago",
+ "keptEssences": 59,
  "keptPrices": [],
  "fallbackOmens": [
   "OmenofDextralCrystallisation",
-  "OmenofSinistralAnnulment",
-  "OmenofSinistralCrystallisation",
-  "OmenofSinistralNecromancy",
+  "OmenofDextralNecromancy",
   "OmenoftheBlackblooded",
   "OmenoftheLiege",
   "OmenoftheSovereign"
  ],
  "warnings": [
-  "WARNING 32 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Bows/Essence_LightningDamage, essence:lesser:Crossbows/Essence_LightningDamage, essence:lesser:OneHand_Maces/Essence_LightningDamage, essence:lesser:Quarterstaves/Essence_LightningDamage, essence:lesser:Spears/Essence_LightningDamage, …"
+  "WARNING 59 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Sceptres/Essence_AllDamage, essence:lesser:Amulets/Essence_ChaosResistance, essence:lesser:Belts/Essence_ChaosResistance, essence:lesser:Body_Armours_dex/Essence_ChaosResistance, essence:lesser:Body_Armours_dex_int/Essence_ChaosResistance, …"
  ]
 }
