@@ -1,23 +1,26 @@
 {
- "ranAt": "2026-12-03T08:41:52.667Z",
+ "ranAt": "2026-12-04T07:35:46.655Z",
  "league": "Forbidden Rites",
  "leagueSince": "2026-09-05",
- "leagueDay": 89,
- "updated": "2026-12-03",
+ "leagueDay": 90,
+ "updated": "2026-12-04",
  "verdict": "DEPTH-VERDICT: clean",
- "runReason": "daily: last fetch 24 h ago",
- "keptEssences": 64,
+ "runReason": "daily: last fetch 23 h ago",
+ "keptEssences": 20,
  "keptPrices": [
-  "jawbone"
+  "regal_greater"
  ],
  "fallbackOmens": [
   "OmenofDextralExaltation",
-  "OmenofDextralNecromancy",
+  "OmenofSinistralAnnulment",
+  "OmenofSinistralCrystallisation",
+  "OmenofSinistralNecromancy",
   "OmenoftheBlackblooded",
+  "OmenoftheLiege",
   "OmenoftheSovereign"
  ],
  "warnings": [
-  "WARNING 64 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Bows/Essence_ColdDamage, essence:lesser:Crossbows/Essence_ColdDamage, essence:lesser:OneHand_Maces/Essence_ColdDamage, essence:lesser:Quarterstaves/Essence_ColdDamage, essence:lesser:Spears/Essence_ColdDamage, …",
-  "WARNING too thin to trust, kept the previous price: jawbone (9.614 quoted, kept 33.23)"
+  "WARNING 20 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Bows/Essence_FireDamage, essence:lesser:Crossbows/Essence_FireDamage, essence:lesser:OneHand_Maces/Essence_FireDamage, essence:lesser:Quarterstaves/Essence_FireDamage, essence:lesser:Spears/Essence_FireDamage, …",
+  "WARNING too thin to trust, kept the previous price: regal_greater (12.63 quoted, kept 3.889)"
  ]
 }
