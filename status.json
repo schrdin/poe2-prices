@@ -1,26 +1,20 @@
 {
- "ranAt": "2026-12-04T07:35:46.655Z",
+ "ranAt": "2026-12-05T07:23:58.389Z",
  "league": "Forbidden Rites",
  "leagueSince": "2026-09-05",
- "leagueDay": 90,
- "updated": "2026-12-04",
+ "leagueDay": 91,
+ "updated": "2026-12-05",
  "verdict": "DEPTH-VERDICT: clean",
- "runReason": "daily: last fetch 23 h ago",
- "keptEssences": 20,
- "keptPrices": [
-  "regal_greater"
- ],
+ "runReason": "daily: last fetch 24 h ago",
+ "keptEssences": 41,
+ "keptPrices": [],
  "fallbackOmens": [
-  "OmenofDextralExaltation",
-  "OmenofSinistralAnnulment",
   "OmenofSinistralCrystallisation",
-  "OmenofSinistralNecromancy",
   "OmenoftheBlackblooded",
   "OmenoftheLiege",
   "OmenoftheSovereign"
  ],
  "warnings": [
-  "WARNING 20 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Bows/Essence_FireDamage, essence:lesser:Crossbows/Essence_FireDamage, essence:lesser:OneHand_Maces/Essence_FireDamage, essence:lesser:Quarterstaves/Essence_FireDamage, essence:lesser:Spears/Essence_FireDamage, …",
-  "WARNING too thin to trust, kept the previous price: regal_greater (12.63 quoted, kept 3.889)"
+  "WARNING 41 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Amulets/Essence_IncreasedMana, essence:lesser:Belts/Essence_IncreasedMana, essence:lesser:Boots_dex/Essence_IncreasedMana, essence:lesser:Boots_dex_int/Essence_IncreasedMana, essence:lesser:Boots_int/Essence_IncreasedMana, …"
  ]
 }
