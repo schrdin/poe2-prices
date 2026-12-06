@@ -1,20 +1,19 @@
 {
- "ranAt": "2026-12-05T07:23:58.389Z",
+ "ranAt": "2026-12-06T07:22:50.967Z",
  "league": "Forbidden Rites",
  "leagueSince": "2026-09-05",
- "leagueDay": 91,
- "updated": "2026-12-05",
+ "leagueDay": 92,
+ "updated": "2026-12-06",
  "verdict": "DEPTH-VERDICT: clean",
  "runReason": "daily: last fetch 24 h ago",
- "keptEssences": 41,
+ "keptEssences": 7,
  "keptPrices": [],
  "fallbackOmens": [
-  "OmenofSinistralCrystallisation",
   "OmenoftheBlackblooded",
   "OmenoftheLiege",
   "OmenoftheSovereign"
  ],
  "warnings": [
-  "WARNING 41 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Amulets/Essence_IncreasedMana, essence:lesser:Belts/Essence_IncreasedMana, essence:lesser:Boots_dex/Essence_IncreasedMana, essence:lesser:Boots_dex_int/Essence_IncreasedMana, essence:lesser:Boots_int/Essence_IncreasedMana, …"
+  "WARNING 7 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Bows/Essence_ColdDamage, essence:lesser:Crossbows/Essence_ColdDamage, essence:lesser:OneHand_Maces/Essence_ColdDamage, essence:lesser:Quarterstaves/Essence_ColdDamage, essence:lesser:Spears/Essence_ColdDamage, …"
  ]
 }
