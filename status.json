@@ -1,19 +1,25 @@
 {
- "ranAt": "2026-12-06T07:22:50.967Z",
+ "ranAt": "2026-12-07T07:46:26.079Z",
  "league": "Forbidden Rites",
  "leagueSince": "2026-09-05",
- "leagueDay": 92,
- "updated": "2026-12-06",
+ "leagueDay": 93,
+ "updated": "2026-12-07",
  "verdict": "DEPTH-VERDICT: clean",
  "runReason": "daily: last fetch 24 h ago",
- "keptEssences": 7,
- "keptPrices": [],
+ "keptEssences": 26,
+ "keptPrices": [
+  "jawbone"
+ ],
  "fallbackOmens": [
+  "OmenofDextralAnnulment",
+  "OmenofDextralExaltation",
+  "OmenofSinistralAnnulment",
   "OmenoftheBlackblooded",
   "OmenoftheLiege",
   "OmenoftheSovereign"
  ],
  "warnings": [
-  "WARNING 7 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Bows/Essence_ColdDamage, essence:lesser:Crossbows/Essence_ColdDamage, essence:lesser:OneHand_Maces/Essence_ColdDamage, essence:lesser:Quarterstaves/Essence_ColdDamage, essence:lesser:Spears/Essence_ColdDamage, …"
+  "WARNING 26 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Foci/Essence_IncreasedCastSpeed, essence:lesser:Staves/Essence_IncreasedCastSpeed, essence:lesser:Staves_chaos/Essence_IncreasedCastSpeed, essence:lesser:Staves_cold/Essence_IncreasedCastSpeed, essence:lesser:Staves_fire/Essence_IncreasedCastSpeed, …",
+  "WARNING too thin to trust, kept the previous price: jawbone (21.9 quoted, kept 4.745)"
  ]
 }
