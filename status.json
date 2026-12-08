@@ -1,13 +1,15 @@
 {
- "ranAt": "2026-12-08T07:30:47.700Z",
+ "ranAt": "2026-12-08T13:30:21.961Z",
  "league": "Standard",
  "leagueSince": "2026-12-08",
  "leagueDay": 0,
  "updated": "2026-12-08",
  "verdict": "DEPTH-VERDICT: review — day 1 of Standard (first seen 2026-12-08); prices are held for a read for the first 7 days of a league",
  "runReason": "league is 0 day(s) old (first-week data is archived)",
- "keptEssences": 117,
- "keptPrices": [],
+ "keptEssences": 149,
+ "keptPrices": [
+  "jawbone"
+ ],
  "fallbackOmens": [
   "OmenofDextralAnnulment",
   "OmenofDextralCrystallisation",
@@ -16,6 +18,7 @@
   "OmenoftheSovereign"
  ],
  "warnings": [
-  "WARNING 117 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Sceptres/Essence_AllDamage, essence:lesser:Bows/Essence_ColdDamage, essence:lesser:Crossbows/Essence_ColdDamage, essence:lesser:OneHand_Maces/Essence_ColdDamage, essence:lesser:Quarterstaves/Essence_ColdDamage, …"
+  "WARNING 149 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Amulets/Essence_FireResistance, essence:lesser:Belts/Essence_FireResistance, essence:lesser:Body_Armours_dex/Essence_FireResistance, essence:lesser:Body_Armours_dex_int/Essence_FireResistance, essence:lesser:Body_Armours_int/Essence_FireResistance, …",
+  "WARNING too thin to trust, kept the previous price: jawbone (8.929 quoted, kept 2.786)"
  ]
 }
