@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-09T13:50:21.633Z",
+ "ranAt": "2026-12-09T19:14:19.469Z",
  "league": "Standard",
  "leagueSince": "2026-12-08",
  "leagueDay": 1,
@@ -9,10 +9,8 @@
  "keptEssences": 0,
  "keptPrices": [],
  "fallbackOmens": [
-  "OmenofSinistralCrystallisation",
-  "OmenofSinistralNecromancy",
+  "OmenofDextralAnnulment",
   "OmenoftheBlackblooded",
-  "OmenoftheLiege",
   "OmenoftheSovereign"
  ],
  "warnings": []
