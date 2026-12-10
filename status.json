@@ -1,17 +1,24 @@
 {
- "ranAt": "2026-12-09T19:14:19.469Z",
+ "ranAt": "2026-12-10T01:51:00.853Z",
  "league": "Standard",
  "leagueSince": "2026-12-08",
- "leagueDay": 1,
- "updated": "2026-12-09",
- "verdict": "DEPTH-VERDICT: review — day 2 of Standard (first seen 2026-12-08); prices are held for a read for the first 7 days of a league",
- "runReason": "league is 1 day(s) old (first-week data is archived)",
+ "leagueDay": 2,
+ "updated": "2026-12-10",
+ "verdict": "DEPTH-VERDICT: review — day 3 of Standard (first seen 2026-12-08); prices are held for a read for the first 7 days of a league",
+ "runReason": "league is 2 day(s) old (first-week data is archived)",
  "keptEssences": 0,
- "keptPrices": [],
+ "keptPrices": [
+  "jawbone"
+ ],
  "fallbackOmens": [
   "OmenofDextralAnnulment",
+  "OmenofDextralCrystallisation",
+  "OmenofSinistralAnnulment",
+  "OmenofSinistralCrystallisation",
   "OmenoftheBlackblooded",
-  "OmenoftheSovereign"
+  "OmenoftheLiege"
  ],
- "warnings": []
+ "warnings": [
+  "WARNING too thin to trust, kept the previous price: jawbone (323.8 quoted, kept 618.3)"
+ ]
 }
