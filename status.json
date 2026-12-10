@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-10T01:51:00.853Z",
+ "ranAt": "2026-12-10T08:06:42.809Z",
  "league": "Standard",
  "leagueSince": "2026-12-08",
  "leagueDay": 2,
@@ -8,17 +8,15 @@
  "runReason": "league is 2 day(s) old (first-week data is archived)",
  "keptEssences": 0,
  "keptPrices": [
-  "jawbone"
+  "jawbone",
+  "rib"
  ],
  "fallbackOmens": [
-  "OmenofDextralAnnulment",
-  "OmenofDextralCrystallisation",
-  "OmenofSinistralAnnulment",
-  "OmenofSinistralCrystallisation",
+  "OmenofSinistralNecromancy",
   "OmenoftheBlackblooded",
-  "OmenoftheLiege"
+  "OmenoftheSovereign"
  ],
  "warnings": [
-  "WARNING too thin to trust, kept the previous price: jawbone (323.8 quoted, kept 618.3)"
+  "WARNING too thin to trust, kept the previous price: jawbone (323.8 quoted, kept 618.3), rib (5.95 quoted, kept 5.977)"
  ]
 }
