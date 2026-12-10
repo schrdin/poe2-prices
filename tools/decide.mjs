@@ -28,7 +28,7 @@ const sinceHours = Number.isFinite(lastRan) ? (Date.now() - lastRan) / 3_600_000
 if (sinceHours >= 20) reasons.push(`daily: last fetch ${Number.isFinite(sinceHours) ? Math.round(sinceHours) + ' h ago' : 'unknown'}`);
 
 // Between two leagues only Standard & co. are listed: keep the last league's sheet as it is and wait.
-const between = listed && top === null && process.env.EVENT !== 'workflow_dispatch';
+const between = listed && top === null;   // a manual run too: there is no league to price
 const run = reasons.length > 0 && !between;
 console.log(`last fetch: ${Number.isFinite(sinceHours) ? sinceHours.toFixed(1) + ' h ago' : 'unknown'}`);
 console.log(`sheet league: ${sheet.league} (day ${age}); poe.ninja top league: ${top ?? 'unreachable'}`);
