@@ -16,6 +16,7 @@
 //
 // Usage: node tools/refresh/prices.mjs [--league "Runes of Aldur"] [--patch 0.5.0] [--dry-run]
 
+import { currentLeague } from '../league.mjs';
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -311,8 +312,13 @@ async function main() {
   const leagues = await getJson(`${API}/leagues`);
   // The first entry is the current temporary challenge league, which is the economy people actually
   // craft in; Standard prices are a different (and much thinner) market.
-  const league = arg('league', leagues[0]?.id);
-  if (!league) throw new Error('could not determine a league');
+  // Modified from the original: skip Standard/Hardcore/SSF (see tools/league.mjs). Between two leagues
+  // there is no temporary league on the list: stop without touching the sheet (a manual --league still works).
+  const league = arg('league', currentLeague(leagues));
+  if (!league) {
+    console.log(`BETWEEN-LEAGUES: no temporary league on poe.ninja (available: ${leagues.map((l) => l.id).join(', ')}); nothing written`);
+    return;
+  }
   console.log(`league: ${league}   (available: ${leagues.map((l) => l.id).join(', ')})`);
 
   const cur = await getJson(`${API}/exchange/current/overview?league=${encodeURIComponent(league)}&type=Currency`);
