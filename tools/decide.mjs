@@ -19,6 +19,18 @@ try {
   if (res.ok) { const list = await res.json(); listed = Array.isArray(list) && list.length > 0; top = currentLeague(list); }
 } catch { /* decided below */ }
 
+// A new league is listed on poe.ninja a little before trading starts. Until its Currency feed quotes the
+// Exalted Orb, prices.mjs cannot compute anything (it failed on 2026-12-11): wait and keep the old sheet.
+let notTraded = false;
+if (top && top !== sheet.league) {
+  try {
+    const res = await fetch(`https://poe.ninja/poe2/api/economy/exchange/current/overview?league=${encodeURIComponent(top)}&type=Currency`,
+      { headers: { 'User-Agent': UA, Accept: 'application/json' } });
+    const cur = res.ok ? await res.json() : null;
+    notTraded = !(Array.isArray(cur?.lines) && cur.lines.some((l) => l?.id === 'exalted' && Number(l.primaryValue) > 0));
+  } catch { notTraded = true; }
+}
+
 const reasons = [];
 if (process.env.EVENT === 'workflow_dispatch') reasons.push('manual run');
 if (top && top !== sheet.league) reasons.push(`new league on poe.ninja: ${sheet.league} -> ${top}`);
@@ -29,9 +41,10 @@ if (sinceHours >= 20) reasons.push(`daily: last fetch ${Number.isFinite(sinceHou
 
 // Between two leagues only Standard & co. are listed: keep the last league's sheet as it is and wait.
 const between = listed && top === null;   // a manual run too: there is no league to price
-const run = reasons.length > 0 && !between;
+const run = reasons.length > 0 && !between && !notTraded;
 console.log(`last fetch: ${Number.isFinite(sinceHours) ? sinceHours.toFixed(1) + ' h ago' : 'unknown'}`);
 console.log(`sheet league: ${sheet.league} (day ${age}); poe.ninja top league: ${top ?? 'unreachable'}`);
 if (between) console.log('BETWEEN LEAGUES: only Standard-type leagues are listed on poe.ninja; the sheet keeps the last league as it is');
+if (notTraded) console.log(`NEW LEAGUE NOT TRADED YET: ${top} has no Exalted Orb quote on poe.ninja; the sheet keeps ${sheet.league} until it does`);
 console.log(run ? `RUN: ${reasons.join('; ')}` : 'SKIP: nothing to do this time');
 if (process.env.GITHUB_OUTPUT) appendFileSync(process.env.GITHUB_OUTPUT, `run=${run}\nreason=${reasons.join('; ')}\n`);
