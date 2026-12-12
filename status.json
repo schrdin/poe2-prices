@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-12T07:44:37.634Z",
+ "ranAt": "2026-12-12T13:28:38.676Z",
  "league": "Conquerors of Wraeclast",
  "leagueSince": "2026-12-12",
  "leagueDay": 0,
@@ -7,22 +7,19 @@
  "verdict": "DEPTH-VERDICT: review — day 1 of Conquerors of Wraeclast (first seen 2026-12-12); prices are held for a read for the first 7 days of a league",
  "runReason": "league is 0 day(s) old (first-week data is archived)",
  "keptEssences": 0,
- "keptPrices": [],
+ "keptPrices": [
+  "regal_perfect"
+ ],
  "fallbackOmens": [
-  "OmenofAbyssalEchoes",
-  "OmenofDextralExaltation",
-  "OmenofDextralNecromancy",
-  "OmenofGreaterExaltation",
+  "OmenofDextralCrystallisation",
   "OmenofLight",
-  "OmenofSinistralExaltation",
-  "OmenofSinistralNecromancy",
+  "OmenofSinistralCrystallisation",
+  "OmenofWhittling",
   "OmenoftheBlackblooded",
-  "OmenoftheLiege",
   "OmenoftheSovereign"
  ],
  "warnings": [
-  "WARNING no ancient-jawbone in the Abyss feed",
-  "WARNING no ancient-rib in the Abyss feed",
-  "WARNING omenQuotes are 32 days old and 15 omen(s) still fall back to them (OmenofAbyssalEchoes, OmenofDextralAnnulment, OmenofDextralCrystallisation, OmenofDextralExaltation, OmenofDextralNecromancy, OmenofGreaterExaltation, OmenofLight, OmenofSinistralAnnulment, OmenofSinistralCrystallisation, OmenofSinistralExaltation, OmenofSinistralNecromancy, OmenofWhittling, OmenoftheBlackblooded, OmenoftheLiege, OmenoftheSovereign) — re-transcribe from https://poe.ninja/poe2/economy/conquerorsofwraeclast/omens"
+  "WARNING too thin to trust, kept the previous price: regal_perfect (5.64 quoted, kept 19)",
+  "WARNING omenQuotes are 33 days old and 8 omen(s) still fall back to them (OmenofDextralAnnulment, OmenofDextralCrystallisation, OmenofLight, OmenofSinistralAnnulment, OmenofSinistralCrystallisation, OmenofWhittling, OmenoftheBlackblooded, OmenoftheSovereign) — re-transcribe from https://poe.ninja/poe2/economy/conquerorsofwraeclast/omens"
  ]
 }
