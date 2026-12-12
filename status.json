@@ -1,25 +1,23 @@
 {
- "ranAt": "2026-12-07T07:46:26.079Z",
- "league": "Forbidden Rites",
- "leagueSince": "2026-09-05",
- "leagueDay": 93,
- "updated": "2026-12-07",
- "verdict": "DEPTH-VERDICT: clean",
- "runReason": "daily: last fetch 24 h ago",
- "keptEssences": 26,
- "keptPrices": [
-  "jawbone"
- ],
- "fallbackOmens": [
-  "OmenofDextralAnnulment",
-  "OmenofDextralExaltation",
-  "OmenofSinistralAnnulment",
-  "OmenoftheBlackblooded",
-  "OmenoftheLiege",
-  "OmenoftheSovereign"
- ],
+ "ranAt": "2026-12-12T01:47:37.759Z",
+ "league": "Conquerors of Wraeclast",
+ "leagueSince": "2026-12-12",
+ "leagueDay": 0,
+ "updated": "2026-12-12",
+ "verdict": "DEPTH-VERDICT: review — LEAGUE CHANGED: Forbidden Rites -> Conquerors of Wraeclast. Early-league prices are thin and move fast; read the whole diff before merging",
+ "runReason": "new league on poe.ninja: Forbidden Rites -> Conquerors of Wraeclast; daily: last fetch 114 h ago",
+ "keptEssences": 301,
+ "keptPrices": [],
+ "fallbackOmens": [],
  "warnings": [
-  "WARNING 26 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:lesser:Foci/Essence_IncreasedCastSpeed, essence:lesser:Staves/Essence_IncreasedCastSpeed, essence:lesser:Staves_chaos/Essence_IncreasedCastSpeed, essence:lesser:Staves_cold/Essence_IncreasedCastSpeed, essence:lesser:Staves_fire/Essence_IncreasedCastSpeed, …",
-  "WARNING too thin to trust, kept the previous price: jawbone (21.9 quoted, kept 4.745)"
+  "WARNING not found in feed: transmute_greater (greater-orb-of-transmutation), transmute_perfect (perfect-orb-of-transmutation), augment_perfect (perfect-orb-of-augmentation), regal_greater (greater-regal-orb), regal_perfect (perfect-regal-orb), chaos_greater (greater-chaos-orb), chaos_perfect (perfect-chaos-orb), exalt_greater (greater-exalted-orb), exalt_perfect (perfect-exalted-orb)",
+  "WARNING no preserved-jawbone in the Abyss feed",
+  "WARNING no preserved-rib in the Abyss feed",
+  "WARNING no preserved-collarbone in the Abyss feed",
+  "WARNING no ancient-jawbone in the Abyss feed",
+  "WARNING no ancient-rib in the Abyss feed",
+  "WARNING no ancient-collarbone in the Abyss feed",
+  "WARNING 301 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:greater:Foci/Essence_IncreasedCastSpeed, essence:greater:Staves/Essence_IncreasedCastSpeed, essence:greater:Staves_chaos/Essence_IncreasedCastSpeed, essence:greater:Staves_cold/Essence_IncreasedCastSpeed, essence:greater:Staves_fire/Essence_IncreasedCastSpeed, …",
+  "WARNING omenQuotes are 32 days old and 15 omen(s) still fall back to them (OmenofAbyssalEchoes, OmenofDextralAnnulment, OmenofDextralCrystallisation, OmenofDextralExaltation, OmenofDextralNecromancy, OmenofGreaterExaltation, OmenofLight, OmenofSinistralAnnulment, OmenofSinistralCrystallisation, OmenofSinistralExaltation, OmenofSinistralNecromancy, OmenofWhittling, OmenoftheBlackblooded, OmenoftheLiege, OmenoftheSovereign) — re-transcribe from https://poe.ninja/poe2/economy/conquerorsofwraeclast/omens"
  ]
 }
