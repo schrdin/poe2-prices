@@ -1,23 +1,28 @@
 {
- "ranAt": "2026-12-12T01:47:37.759Z",
+ "ranAt": "2026-12-12T07:44:37.634Z",
  "league": "Conquerors of Wraeclast",
  "leagueSince": "2026-12-12",
  "leagueDay": 0,
  "updated": "2026-12-12",
- "verdict": "DEPTH-VERDICT: review — LEAGUE CHANGED: Forbidden Rites -> Conquerors of Wraeclast. Early-league prices are thin and move fast; read the whole diff before merging",
- "runReason": "new league on poe.ninja: Forbidden Rites -> Conquerors of Wraeclast; daily: last fetch 114 h ago",
- "keptEssences": 301,
+ "verdict": "DEPTH-VERDICT: review — day 1 of Conquerors of Wraeclast (first seen 2026-12-12); prices are held for a read for the first 7 days of a league",
+ "runReason": "league is 0 day(s) old (first-week data is archived)",
+ "keptEssences": 0,
  "keptPrices": [],
- "fallbackOmens": [],
+ "fallbackOmens": [
+  "OmenofAbyssalEchoes",
+  "OmenofDextralExaltation",
+  "OmenofDextralNecromancy",
+  "OmenofGreaterExaltation",
+  "OmenofLight",
+  "OmenofSinistralExaltation",
+  "OmenofSinistralNecromancy",
+  "OmenoftheBlackblooded",
+  "OmenoftheLiege",
+  "OmenoftheSovereign"
+ ],
  "warnings": [
-  "WARNING not found in feed: transmute_greater (greater-orb-of-transmutation), transmute_perfect (perfect-orb-of-transmutation), augment_perfect (perfect-orb-of-augmentation), regal_greater (greater-regal-orb), regal_perfect (perfect-regal-orb), chaos_greater (greater-chaos-orb), chaos_perfect (perfect-chaos-orb), exalt_greater (greater-exalted-orb), exalt_perfect (perfect-exalted-orb)",
-  "WARNING no preserved-jawbone in the Abyss feed",
-  "WARNING no preserved-rib in the Abyss feed",
-  "WARNING no preserved-collarbone in the Abyss feed",
   "WARNING no ancient-jawbone in the Abyss feed",
   "WARNING no ancient-rib in the Abyss feed",
-  "WARNING no ancient-collarbone in the Abyss feed",
-  "WARNING 301 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:greater:Foci/Essence_IncreasedCastSpeed, essence:greater:Staves/Essence_IncreasedCastSpeed, essence:greater:Staves_chaos/Essence_IncreasedCastSpeed, essence:greater:Staves_cold/Essence_IncreasedCastSpeed, essence:greater:Staves_fire/Essence_IncreasedCastSpeed, …",
   "WARNING omenQuotes are 32 days old and 15 omen(s) still fall back to them (OmenofAbyssalEchoes, OmenofDextralAnnulment, OmenofDextralCrystallisation, OmenofDextralExaltation, OmenofDextralNecromancy, OmenofGreaterExaltation, OmenofLight, OmenofSinistralAnnulment, OmenofSinistralCrystallisation, OmenofSinistralExaltation, OmenofSinistralNecromancy, OmenofWhittling, OmenoftheBlackblooded, OmenoftheLiege, OmenoftheSovereign) — re-transcribe from https://poe.ninja/poe2/economy/conquerorsofwraeclast/omens"
  ]
 }
