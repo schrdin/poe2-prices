@@ -1,5 +1,5 @@
 {
- "ranAt": "2026-12-14T01:52:26.036Z",
+ "ranAt": "2026-12-14T08:32:30.514Z",
  "league": "Conquerors of Wraeclast",
  "leagueSince": "2026-12-12",
  "leagueDay": 2,
@@ -8,12 +8,8 @@
  "runReason": "league is 2 day(s) old (first-week data is archived)",
  "keptEssences": 1,
  "keptPrices": [],
- "fallbackOmens": [
-  "OmenofDextralAnnulment",
-  "OmenofSinistralAnnulment"
- ],
+ "fallbackOmens": [],
  "warnings": [
-  "WARNING 1 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:perfect:Belts/PerfectEssence_FlaskChargeGeneration",
-  "WARNING omenQuotes are 34 days old and 2 omen(s) still fall back to them (OmenofDextralAnnulment, OmenofSinistralAnnulment) — re-transcribe from https://poe.ninja/poe2/economy/conquerorsofwraeclast/omens"
+  "WARNING 1 essence key(s) had no live price and KEPT their previous value rather than being dropped to 0: essence:perfect:Belts/PerfectEssence_FlaskChargeGeneration"
  ]
 }
