@@ -2,7 +2,7 @@
   "patch": "0.5.0",
   "generated": "2026-07-04",
   "source": "NORMAL structure from RePoE-fork PoE2 dump (client 4.5.4.3) + NORMAL weights from poe2db (DropChance). ESSENCE + DESECRATED + PERFECT_ESSENCE pools built from poe2db per-class pages by apply_pools.mjs (essence tiers = Lesser/Normal/Greater levels; perfect_essence = 1-tier, both deterministic weight 0; desecrated = one mod per row, boss tags preserved). DESECRATED WEIGHTS ARE AN ASSUMPTION: poe2db publishes none (it reports 1 for every row), so all of them are set to 2500 — see docs/validation.md D4. They are NOT observed data. CRAFTED TIERS also carry `codes`: the game's own modifier ids (RePoE-fork), joined by exclusion group + affix side + roll by apply_codes.mjs, so a profile API's crafted line resolves to the tier that made it. Ambiguous joins are left unmatched rather than guessed. RUNE POOLS (the \"Can roll <X> modifiers\" runes) are built from RePoE tags by apply_runes.mjs and live in base.pools.rune[<runeId>]. THEIR WEIGHTS ARE AN ASSUMPTION: RePoE publishes 1 for every one of them, so all are set to 1000 — see docs/validation.md. They are NOT observed data.",
-  "count": 3428,
+  "count": 3442,
   "mods": [
     {
       "id": "Amulets/AllAttributes",
@@ -68022,7 +68022,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -68030,18 +68030,15 @@
           "weight": 0,
           "ranges": [
             [
-              26,
-              31
-            ],
-            [
               7,
               11
+            ],
+            [
+              26,
+              31
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybridOneHand1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -144928,18 +144925,6 @@
           "weight": 0,
           "ranges": [
             [
-              85,
-              99
-            ]
-          ],
-          "stats": []
-        },
-        {
-          "name": "Greater Essence of the Body",
-          "ilvl": 54,
-          "weight": 0,
-          "ranges": [
-            [
               100,
               119
             ]
@@ -144947,6 +144932,21 @@
           "stats": [],
           "codes": [
             "IncreasedLife7"
+          ]
+        },
+        {
+          "name": "Greater Essence of the Body",
+          "ilvl": 54,
+          "weight": 0,
+          "ranges": [
+            [
+              120,
+              139
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "IncreasedLife8"
           ]
         }
       ]
@@ -148115,18 +148115,6 @@
           "weight": 0,
           "ranges": [
             [
-              85,
-              99
-            ]
-          ],
-          "stats": []
-        },
-        {
-          "name": "Greater Essence of the Body",
-          "ilvl": 54,
-          "weight": 0,
-          "ranges": [
-            [
               100,
               119
             ]
@@ -148134,6 +148122,21 @@
           "stats": [],
           "codes": [
             "IncreasedLife7"
+          ]
+        },
+        {
+          "name": "Greater Essence of the Body",
+          "ilvl": 54,
+          "weight": 0,
+          "ranges": [
+            [
+              120,
+              139
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "IncreasedLife8"
           ]
         }
       ]
@@ -151072,18 +151075,6 @@
           "weight": 0,
           "ranges": [
             [
-              85,
-              99
-            ]
-          ],
-          "stats": []
-        },
-        {
-          "name": "Greater Essence of the Body",
-          "ilvl": 54,
-          "weight": 0,
-          "ranges": [
-            [
               100,
               119
             ]
@@ -151091,6 +151082,21 @@
           "stats": [],
           "codes": [
             "IncreasedLife7"
+          ]
+        },
+        {
+          "name": "Greater Essence of the Body",
+          "ilvl": 54,
+          "weight": 0,
+          "ranges": [
+            [
+              120,
+              139
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "IncreasedLife8"
           ]
         }
       ]
@@ -158041,7 +158047,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -158049,18 +158055,15 @@
           "weight": 0,
           "ranges": [
             [
-              39,
-              47
-            ],
-            [
               11,
               16
+            ],
+            [
+              39,
+              47
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybrid1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -159064,7 +159067,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -159072,18 +159075,15 @@
           "weight": 0,
           "ranges": [
             [
-              39,
-              47
-            ],
-            [
               11,
               16
+            ],
+            [
+              39,
+              47
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybrid1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -160087,7 +160087,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -160095,18 +160095,15 @@
           "weight": 0,
           "ranges": [
             [
-              39,
-              47
-            ],
-            [
               11,
               16
+            ],
+            [
+              39,
+              47
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybrid1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -161110,7 +161107,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -161118,18 +161115,15 @@
           "weight": 0,
           "ranges": [
             [
-              39,
-              47
-            ],
-            [
               11,
               16
+            ],
+            [
+              39,
+              47
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybrid1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -162133,7 +162127,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -162141,18 +162135,15 @@
           "weight": 0,
           "ranges": [
             [
-              39,
-              47
-            ],
-            [
               11,
               16
+            ],
+            [
+              39,
+              47
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybrid1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -165109,7 +165100,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -165117,18 +165108,15 @@
           "weight": 0,
           "ranges": [
             [
-              39,
-              47
-            ],
-            [
               11,
               16
+            ],
+            [
+              39,
+              47
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybrid1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -170410,7 +170398,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -170418,18 +170406,15 @@
           "weight": 0,
           "ranges": [
             [
-              26,
-              31
-            ],
-            [
               7,
               11
+            ],
+            [
+              26,
+              31
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybridOneHand1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -171444,7 +171429,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -171452,18 +171437,15 @@
           "weight": 0,
           "ranges": [
             [
-              26,
-              31
-            ],
-            [
               7,
               11
+            ],
+            [
+              26,
+              31
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybridOneHand1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -172478,7 +172460,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -172486,18 +172468,15 @@
           "weight": 0,
           "ranges": [
             [
-              26,
-              31
-            ],
-            [
               7,
               11
+            ],
+            [
+              26,
+              31
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybridOneHand1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -173512,7 +173491,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -173520,18 +173499,15 @@
           "weight": 0,
           "ranges": [
             [
-              26,
-              31
-            ],
-            [
               7,
               11
+            ],
+            [
+              26,
+              31
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybridOneHand1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -174546,7 +174522,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -174554,18 +174530,15 @@
           "weight": 0,
           "ranges": [
             [
-              26,
-              31
-            ],
-            [
               7,
               11
+            ],
+            [
+              26,
+              31
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybridOneHand1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -177449,7 +177422,7 @@
       "family": "IncreasedCastSpeed",
       "tags": [],
       "alloy": true,
-      "text": "#% increased Cast Speed\nGain #% of Elemental Damage as Extra Cold Damage",
+      "text": "Gain #% of Elemental Damage as Extra Cold Damage\n#% increased Cast Speed",
       "tiers": [
         {
           "name": "Transcendent Alloy",
@@ -177457,18 +177430,15 @@
           "weight": 0,
           "ranges": [
             [
-              26,
-              31
-            ],
-            [
               7,
               11
+            ],
+            [
+              26,
+              31
             ]
           ],
-          "stats": [],
-          "codes": [
-            "AlloyCastSpeedDamageAsExtraColdHybridOneHand1"
-          ]
+          "stats": []
         }
       ]
     },
@@ -196480,7 +196450,7 @@
       "tags": [
         "ulaman_mod"
       ],
-      "text": "#% increased Movement Speed Penalty while Readied",
+      "text": "#% reduced Movement Speed Penalty while Readied",
       "tiers": [
         {
           "name": "of Ulaman",
@@ -214101,7 +214071,7 @@
       "tags": [
         "ulaman_mod"
       ],
-      "text": "#% increased Movement Speed Penalty while Readied",
+      "text": "#% reduced Movement Speed Penalty while Readied",
       "tiers": [
         {
           "name": "of Ulaman",
@@ -218713,6 +218683,470 @@
           "stats": [
             "withered_magnitude_+%"
           ]
+        }
+      ]
+    },
+    {
+      "id": "Traps/Desecrated_ColdResistancePenetration",
+      "group": "Desecrated_ColdResistancePenetration",
+      "field": "Desecrated_ColdResistancePenetration",
+      "source": "desecrated",
+      "type": "prefix",
+      "categories": [],
+      "family": "ColdResistancePenetration",
+      "tags": [
+        "kurgal_mod"
+      ],
+      "text": "Hits with this Weapon Penetrate #% Cold Resistance",
+      "tiers": [
+        {
+          "name": "Kurgal's",
+          "ilvl": 65,
+          "weight": 2500,
+          "ranges": [
+            [
+              15,
+              25
+            ]
+          ],
+          "stats": []
+        }
+      ]
+    },
+    {
+      "id": "Traps/Desecrated_FireResistancePenetration",
+      "group": "Desecrated_FireResistancePenetration",
+      "field": "Desecrated_FireResistancePenetration",
+      "source": "desecrated",
+      "type": "prefix",
+      "categories": [],
+      "family": "FireResistancePenetration",
+      "tags": [
+        "amanamu_mod"
+      ],
+      "text": "Hits with this Weapon Penetrate #% Fire Resistance",
+      "tiers": [
+        {
+          "name": "Amanamu's",
+          "ilvl": 65,
+          "weight": 2500,
+          "ranges": [
+            [
+              15,
+              25
+            ]
+          ],
+          "stats": []
+        }
+      ]
+    },
+    {
+      "id": "Traps/Desecrated_LifeCost",
+      "group": "Desecrated_LifeCost",
+      "field": "Desecrated_LifeCost",
+      "source": "desecrated",
+      "type": "suffix",
+      "categories": [],
+      "family": "LifeCost",
+      "tags": [
+        "ulaman_mod"
+      ],
+      "text": "#% of Skill Mana Costs Converted to Life Costs",
+      "tiers": [
+        {
+          "name": "of Ulaman",
+          "ilvl": 65,
+          "weight": 2500,
+          "ranges": [
+            [
+              15,
+              20
+            ]
+          ],
+          "stats": []
+        }
+      ]
+    },
+    {
+      "id": "Traps/Desecrated_LightningResistancePenetration",
+      "group": "Desecrated_LightningResistancePenetration",
+      "field": "Desecrated_LightningResistancePenetration",
+      "source": "desecrated",
+      "type": "prefix",
+      "categories": [],
+      "family": "LightningResistancePenetration",
+      "tags": [
+        "ulaman_mod"
+      ],
+      "text": "Hits with this Weapon Penetrate #% Lightning Resistance",
+      "tiers": [
+        {
+          "name": "Ulaman's",
+          "ilvl": 65,
+          "weight": 2500,
+          "ranges": [
+            [
+              15,
+              25
+            ]
+          ],
+          "stats": []
+        }
+      ]
+    },
+    {
+      "id": "Traps/Desecrated_ManaCostEfficiency",
+      "group": "Desecrated_ManaCostEfficiency",
+      "field": "Desecrated_ManaCostEfficiency",
+      "source": "desecrated",
+      "type": "suffix",
+      "categories": [],
+      "family": "ManaCostEfficiency",
+      "tags": [
+        "kurgal_mod"
+      ],
+      "text": "#% increased Cost Efficiency of Attacks",
+      "tiers": [
+        {
+          "name": "of Kurgal",
+          "ilvl": 65,
+          "weight": 2500,
+          "ranges": [
+            [
+              8,
+              15
+            ]
+          ],
+          "stats": []
+        }
+      ]
+    },
+    {
+      "id": "Traps/Desecrated_SpiritReservationEfficiency",
+      "group": "Desecrated_SpiritReservationEfficiency",
+      "field": "Desecrated_SpiritReservationEfficiency",
+      "source": "desecrated",
+      "type": "suffix",
+      "categories": [],
+      "family": "SpiritReservationEfficiency",
+      "tags": [
+        "amanamu_mod"
+      ],
+      "text": "#% increased Spirit Reservation Efficiency of Skills",
+      "tiers": [
+        {
+          "name": "of Amanamu",
+          "ilvl": 65,
+          "weight": 2500,
+          "ranges": [
+            [
+              5,
+              10
+            ]
+          ],
+          "stats": []
+        }
+      ]
+    },
+    {
+      "id": "Traps/Essence_CriticalStrikeChanceIncrease",
+      "group": "Essence_CriticalStrikeChanceIncrease",
+      "field": "Essence_CriticalStrikeChanceIncrease",
+      "source": "essence",
+      "type": "suffix",
+      "categories": [],
+      "family": "CriticalStrikeChanceIncrease",
+      "tags": [],
+      "text": "#% increased Critical Hit Chance",
+      "tiers": [
+        {
+          "name": "Lesser Essence of Seeking",
+          "ilvl": 20,
+          "weight": 0,
+          "ranges": [
+            [
+              17,
+              26
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "LocalIncreasedCriticalStrikeChance2"
+          ]
+        },
+        {
+          "name": "Essence of Seeking",
+          "ilvl": 30,
+          "weight": 0,
+          "ranges": [
+            [
+              27,
+              36
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "LocalIncreasedCriticalStrikeChance3"
+          ]
+        },
+        {
+          "name": "Greater Essence of Seeking",
+          "ilvl": 44,
+          "weight": 0,
+          "ranges": [
+            [
+              37,
+              46
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "LocalIncreasedCriticalStrikeChance4"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Traps/Essence_IncreasedAccuracy",
+      "group": "Essence_IncreasedAccuracy",
+      "field": "Essence_IncreasedAccuracy",
+      "source": "essence",
+      "type": "prefix",
+      "categories": [],
+      "family": "IncreasedAccuracy",
+      "tags": [],
+      "text": "+# to Accuracy Rating",
+      "tiers": [
+        {
+          "name": "Lesser Essence of Battle",
+          "ilvl": 18,
+          "weight": 0,
+          "ranges": [
+            [
+              61,
+              84
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "IncreasedAccuracy3",
+            "LocalIncreasedAccuracy3",
+            "NearbyAlliesIncreasedAccuracy3"
+          ]
+        },
+        {
+          "name": "Essence of Battle",
+          "ilvl": 36,
+          "weight": 0,
+          "ranges": [
+            [
+              124,
+              167
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "IncreasedAccuracy5",
+            "LocalIncreasedAccuracy5",
+            "NearbyAlliesIncreasedAccuracy5"
+          ]
+        },
+        {
+          "name": "Greater Essence of Battle",
+          "ilvl": 58,
+          "weight": 0,
+          "ranges": [
+            [
+              237,
+              346
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "IncreasedAccuracy7",
+            "LocalIncreasedAccuracy7",
+            "NearbyAlliesIncreasedAccuracy7"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Traps/PerfectEssence_AilmentEffect",
+      "group": "PerfectEssence_AilmentEffect",
+      "field": "PerfectEssence_AilmentEffect",
+      "source": "perfect_essence",
+      "type": "suffix",
+      "categories": [],
+      "family": "AilmentEffect",
+      "tags": [],
+      "alloy": true,
+      "text": "#% increased Magnitude of Ailments you inflict",
+      "tiers": [
+        {
+          "name": "Prismatic Alloy",
+          "ilvl": 45,
+          "weight": 0,
+          "ranges": [
+            [
+              20,
+              30
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "AlloyAilmentMagnitude1",
+            "DamagingAilmentMagnitude1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Traps/PerfectEssence_BaseRunicWard",
+      "group": "PerfectEssence_BaseRunicWard",
+      "field": "PerfectEssence_BaseRunicWard",
+      "source": "perfect_essence",
+      "type": "suffix",
+      "categories": [],
+      "family": "BaseRunicWard",
+      "tags": [],
+      "alloy": true,
+      "text": "+# to maximum Runic Ward",
+      "tiers": [
+        {
+          "name": "Protective Alloy",
+          "ilvl": 25,
+          "weight": 0,
+          "ranges": [
+            [
+              51,
+              74
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "AlloyMaximumRunicWardWeapon1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Traps/PerfectEssence_IncreasedAccuracy",
+      "group": "PerfectEssence_IncreasedAccuracy",
+      "field": "PerfectEssence_IncreasedAccuracy",
+      "source": "perfect_essence",
+      "type": "prefix",
+      "categories": [],
+      "family": "IncreasedAccuracy",
+      "tags": [],
+      "alloy": true,
+      "text": "+# to Accuracy Rating\n#% increased Critical Hit Chance",
+      "tiers": [
+        {
+          "name": "Celestial Alloy",
+          "ilvl": 65,
+          "weight": 0,
+          "ranges": [
+            [
+              327,
+              427
+            ],
+            [
+              5,
+              8
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "AlloyAccuracyAttackSpeedHybrid1",
+            "AlloyAccuracyCritChanceHybrid1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Traps/PerfectEssence_Onslaught",
+      "group": "PerfectEssence_Onslaught",
+      "field": "PerfectEssence_Onslaught",
+      "source": "perfect_essence",
+      "type": "suffix",
+      "categories": [],
+      "family": "Onslaught",
+      "tags": [],
+      "text": "#% chance to gain Onslaught on Killing Hits with this Weapon",
+      "tiers": [
+        {
+          "name": "Perfect Essence of Haste",
+          "ilvl": 72,
+          "weight": 0,
+          "ranges": [
+            [
+              20,
+              25
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "EssenceOnslaughtonKill1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Traps/PerfectEssence_SoulCore",
+      "group": "PerfectEssence_SoulCore",
+      "field": "PerfectEssence_SoulCore",
+      "source": "perfect_essence",
+      "type": "suffix",
+      "categories": [],
+      "family": "SoulCore",
+      "tags": [],
+      "alloy": true,
+      "text": "#% increased effect of Socketed Augment Items",
+      "tiers": [
+        {
+          "name": "Sovereign Alloy",
+          "ilvl": 65,
+          "weight": 0,
+          "ranges": [
+            [
+              20,
+              30
+            ]
+          ],
+          "stats": [],
+          "codes": [
+            "AlloyEffectOfSocketedAugments1"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "Traps/PerfectEssence_Strength",
+      "group": "PerfectEssence_Strength",
+      "field": "PerfectEssence_Strength",
+      "source": "perfect_essence",
+      "type": "suffix",
+      "categories": [],
+      "family": "Strength",
+      "tags": [],
+      "alloy": true,
+      "text": "#% increased Physical Damage\n+# to all Attributes",
+      "tiers": [
+        {
+          "name": "Transcendent Alloy",
+          "ilvl": 65,
+          "weight": 0,
+          "ranges": [
+            [
+              15,
+              20
+            ],
+            [
+              7,
+              10
+            ]
+          ],
+          "stats": []
         }
       ]
     }
